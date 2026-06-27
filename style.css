@@ -1,0 +1,168 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #3b6ef6;
+  --accent-soft: #eaf0ff;
+  --correct: #2e9e5b;
+  --correct-soft: #e6f6ec;
+  --wrong: #d93a4a;
+  --wrong-soft: #fdeaec;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  line-height: 1.7;
+}
+
+.quiz {
+  background: var(--card);
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  box-shadow: 0 8px 30px rgba(31, 36, 48, 0.06);
+}
+
+.hidden { display: none !important; }
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 1.9rem;
+  margin-bottom: 16px;
+}
+
+.lead {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* ボタン */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.05s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  width: 100%;
+}
+.btn-primary:hover { background: #2f5fe0; }
+.btn-primary:active { transform: translateY(1px); }
+
+/* 進捗 */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+#q-counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* 問題 */
+.question {
+  font-size: 1.25rem;
+  margin-bottom: 22px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.choice:disabled { cursor: default; }
+
+.choice.correct {
+  border-color: var(--correct);
+  background: var(--correct-soft);
+  color: var(--correct);
+  font-weight: 700;
+}
+.choice.wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+  color: var(--wrong);
+  font-weight: 700;
+}
+
+/* フィードバック */
+.feedback {
+  margin-top: 20px;
+  font-weight: 700;
+  min-height: 1.7em;
+}
+.feedback.correct { color: var(--correct); }
+.feedback.wrong { color: var(--wrong); }
+
+#next-btn { margin-top: 22px; }
+
+/* 結果 */
+.score {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .quiz { padding: 28px 22px; }
+  h1 { font-size: 1.6rem; }
+  .question { font-size: 1.1rem; }
+}
